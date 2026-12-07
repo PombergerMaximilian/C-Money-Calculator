@@ -1,11 +1,33 @@
 ulong money = 0;
-bool doBool = empty;
+bool doBool = false;
+decimal input = 0;
 do{
-Console.WriteLine("Bitte gib denn Betrag ein der in Bargeld umgerechnet werden soll!");
-if (UInt64.TryParse(Console.ReadLine(), out money)) doBool = true;
+Console.WriteLine("Please enter the amount you want to convert to cash!");
+if (decimal.TryParse(Console.ReadLine(), out input)) {
+    doBool = true;
+    try
+        {
+            decimal rounded = Math.Round(input, 2);
+            if (input != rounded)
+            {
+                Console.WriteLine("Error: Only numbers with two decimal places are allowed!");
+                doBool = false;
+            }
+            else
+            {
+                input *= 100;
+                money = Convert.ToUInt64(input);
+            }
+            
+        }
+    catch (OverflowException)
+        {
+            Console.WriteLine("Error: This was a to high number!");
+            doBool = false;
+        }
+}
 else doBool = false;
 }while(doBool == false);
-money = Convert.ToUInt64(input);
 ulong fivehundred = money/50000;
 money %= 50000;
 ulong twohundred = money/20000;
@@ -34,5 +56,18 @@ ulong fiveCent = money/5;
 money %= 5;
 ulong twoCent = money/2;
 money %= 2;
-Console.WriteLine($"Es sind {fivehundred} 500 Scheine, {twohundred} 200 Scheine, {hundred} 100 Scheine, {fifty} 50 Scheine, {twenty} 20 Scheine, {ten} 10 Scheine, {five} 5 Scheine, {two} 2 Münzen und {one} 1 Münzen");
-Console.WriteLine($"{fiftyCent} 50 Cent Münzen, {twentyCent} 20 Cent Münzen, {tenCent} 10 Cent Münzen, {fiveCent} 5 Cent Münzen, {twoCent} Münzen und {money} 1 Cent Münzen.");
+Console.WriteLine($"{fivehundred} 500€"); 
+Console.WriteLine($"{twohundred} 200€"); 
+Console.WriteLine($"{hundred} 100€"); 
+Console.WriteLine($"{fifty}  50 €"); 
+Console.WriteLine($"{twenty}  20 €");
+Console.WriteLine($"{ten}  10 €");
+Console.WriteLine($"{five}   5 €");
+Console.WriteLine($"{two}   2 €"); 
+Console.WriteLine($"{one}   1 €");
+Console.WriteLine($"{fiftyCent}  50 ¢");
+Console.WriteLine($"{twentyCent} 20 ¢");
+Console.WriteLine($"{tenCent}  10 ¢");
+Console.WriteLine($"{fiveCent}   5 ¢");
+Console.WriteLine($"{twoCent}   2 ¢");
+Console.WriteLine($"{money}   1 ¢");
